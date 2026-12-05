@@ -1,7 +1,8 @@
 # GeckoGuard — Solana Pre-Swap Token Safety Companion
 
 **Plain-English pre-swap token safety check for everyday Solana users.**  
-Live Demo: [https://lazarusneonlab-tech.github.io/geckoguard-solana/](https://lazarusneonlab-tech.github.io/geckoguard-solana/)
+Live Demo: [https://lazarusneonlab-tech.github.io/geckoguard-solana/](https://lazarusneonlab-tech.github.io/geckoguard-solana/)  
+Demo Video (1:07): [https://youtu.be/1hJI7-nnI90](https://youtu.be/1hJI7-nnI90)
 
 GeckoGuard combines **live Solana Mainnet on-chain account inspection** with **Coingecko API & GeckoTerminal market depth** to translate risky token contract flags into a simple 0–100 traffic-light verdict (`SAFE TO EXPLORE` / `PROCEED WITH CAUTION` / `HIGH RISK — BE CAREFUL`) before a user swaps.
 
@@ -81,4 +82,11 @@ npm run build          # production TypeScript + Vite build
 
 ## Screenshots
 
+### 1. JUP — 100/100 Safe Verdict & 6 Plain-English Checks
+![GeckoGuard JUP Safe Verdict](docs/screenshots/geckoguard-jup-safe.png)
+
+### 2. 72-Hour Price Chart & Before-You-Swap Simulator
+![GeckoGuard Chart and Swap Simulator](docs/screenshots/geckoguard-chart-simulator.png)
+
+### 3. Brand-New Pool Caution Report & Live Danger Radar
 ![GeckoGuard Live Safety Report & Danger Radar](docs/screenshots/geckoguard-caution-radar.png)
