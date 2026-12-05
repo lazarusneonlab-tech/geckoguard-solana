@@ -229,7 +229,10 @@ export function App() {
         ? initialMint
         : PRESET_TOKENS[0].mint;
     void inspectMint(target);
-    void loadRadarPools();
+    const timer = setTimeout(() => {
+      void loadRadarPools();
+    }, 1200);
+    return () => clearTimeout(timer);
   }, [inspectMint, loadRadarPools]);
 
   const handleSaveSettings = (next: AppSettings) => {

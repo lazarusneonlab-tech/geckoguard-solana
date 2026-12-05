@@ -36,30 +36,42 @@ async function fetchJsonWithRetry<T>(
   headers: Record<string, string> = {},
 ): Promise<T> {
   let lastError: Error | null = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await fetch(url, {
-      headers: {
-        Accept: 'application/json',
-        ...headers,
-      },
-    });
-    if (res.status === 429 && attempt === 0) {
-      await new Promise((resolve) => setTimeout(resolve, 900));
-      continue;
-    }
-    if (!res.ok) {
-      if (res.status === 404) {
-        throw new Error('Token or pool not indexed on GeckoTerminal yet.');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: {
+          Accept: 'application/json',
+          ...headers,
+        },
+      });
+      if (res.status === 429 && attempt < 2) {
+        await new Promise((resolve) => setTimeout(resolve, 1400 * (attempt + 1)));
+        continue;
       }
-      if (res.status === 429) {
-        throw new Error(
-          'Rate limit reached on public Coingecko/GeckoTerminal API. Wait a moment or add your free Coingecko API key in Settings.',
+      if (!res.ok) {
+        if (res.status === 404) {
+          throw new Error('Token or pool not indexed on GeckoTerminal yet.');
+        }
+        if (res.status === 429) {
+          throw new Error(
+            'Rate limit reached on public Coingecko/GeckoTerminal API. Wait a few seconds and retry, or add your Coingecko API key in Settings.',
+          );
+        }
+        lastError = new Error(`API request failed (HTTP ${res.status})`);
+        continue;
+      }
+      return (await res.json()) as T;
+    } catch (err) {
+      // Browsers mask HTTP 429 responses without CORS headers as TypeError ("Failed to fetch")
+      if (err instanceof TypeError && attempt < 2) {
+        await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+        lastError = new Error(
+          'GeckoTerminal public rate limit reached. Wait a few seconds and click Inspect Safety again, or add your Coingecko API key in Settings.',
         );
+        continue;
       }
-      lastError = new Error(`API request failed (HTTP ${res.status})`);
-      continue;
+      throw err;
     }
-    return (await res.json()) as T;
   }
   throw lastError ?? new Error('Failed to fetch Coingecko data');
 }

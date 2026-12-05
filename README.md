@@ -81,4 +81,4 @@ npm run build          # production TypeScript + Vite build
 
 ## Screenshots
 
-*(Screenshots will be added right after live deployment verification.)*
+![GeckoGuard Live Safety Report & Danger Radar](docs/screenshots/geckoguard-caution-radar.png)
